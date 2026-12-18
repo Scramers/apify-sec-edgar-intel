@@ -1,0 +1,13 @@
+{
+  "actorSpecification": 1,
+  "name": "sec-edgar-intel",
+  "title": "SEC EDGAR Filings, XBRL Financials & Full-Text Search",
+  "description": "Extract SEC EDGAR company filings (10-K, 10-Q, 8-K, Form 4...), normalized XBRL financial KPIs (revenue, net income, assets, EPS...) and full-text search hits across all EDGAR filings since 2001. Uses official SEC APIs only - no proxies needed.",
+  "version": "1.0",
+  "input": "./input_schema.json",
+  "output": "./output_schema.json",
+  "storages": {
+    "dataset": "./dataset_schema.json"
+  },
+  "dockerfile": "../Dockerfile"
+}

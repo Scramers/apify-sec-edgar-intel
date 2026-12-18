@@ -1,0 +1,83 @@
+{
+  "actorSpecification": 1,
+  "fields": {},
+  "views": {
+    "filings": {
+      "title": "Company filings",
+      "description": "SEC filings with direct document and index links.",
+      "transformation": {
+        "fields": ["ticker", "companyName", "form", "filingDate", "reportDate", "accessionNumber", "items", "filingUrl", "indexUrl", "sizeBytes", "sicDescription", "cik"]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "ticker": {"label": "Ticker", "format": "text"},
+          "companyName": {"label": "Company", "format": "text"},
+          "form": {"label": "Form", "format": "text"},
+          "filingDate": {"label": "Filed", "format": "text"},
+          "reportDate": {"label": "Period", "format": "text"},
+          "accessionNumber": {"label": "Accession No.", "format": "text"},
+          "items": {"label": "8-K Items", "format": "text"},
+          "filingUrl": {"label": "Document", "format": "link"},
+          "indexUrl": {"label": "Filing Index", "format": "link"},
+          "sizeBytes": {"label": "Size (bytes)", "format": "number"},
+          "sicDescription": {"label": "Industry (SIC)", "format": "text"},
+          "cik": {"label": "CIK", "format": "text"}
+        }
+      }
+    },
+    "financials": {
+      "title": "XBRL financials",
+      "description": "Normalized quarterly and annual financial KPIs.",
+      "transformation": {
+        "fields": ["ticker", "companyName", "periodType", "fiscalYear", "fiscalPeriod", "periodEnd", "revenue", "netIncome", "operatingIncome", "grossProfit", "epsDiluted", "cashAndEquivalents", "totalAssets", "totalLiabilities", "longTermDebt", "stockholdersEquity", "sharesOutstanding", "indexUrl"]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "ticker": {"label": "Ticker", "format": "text"},
+          "companyName": {"label": "Company", "format": "text"},
+          "periodType": {"label": "Period Type", "format": "text"},
+          "fiscalYear": {"label": "FY", "format": "number"},
+          "fiscalPeriod": {"label": "FP", "format": "text"},
+          "periodEnd": {"label": "Period End", "format": "text"},
+          "revenue": {"label": "Revenue", "format": "number"},
+          "netIncome": {"label": "Net Income", "format": "number"},
+          "operatingIncome": {"label": "Operating Income", "format": "number"},
+          "grossProfit": {"label": "Gross Profit", "format": "number"},
+          "epsDiluted": {"label": "Diluted EPS", "format": "number"},
+          "cashAndEquivalents": {"label": "Cash", "format": "number"},
+          "totalAssets": {"label": "Total Assets", "format": "number"},
+          "totalLiabilities": {"label": "Total Liabilities", "format": "number"},
+          "longTermDebt": {"label": "Long-Term Debt", "format": "number"},
+          "stockholdersEquity": {"label": "Equity", "format": "number"},
+          "sharesOutstanding": {"label": "Shares Outstanding", "format": "number"},
+          "indexUrl": {"label": "Source Filing", "format": "link"}
+        }
+      }
+    },
+    "search": {
+      "title": "Full-text search results",
+      "description": "EDGAR full-text search matches with snippets.",
+      "transformation": {
+        "fields": ["entityName", "ticker", "form", "filingDate", "snippet", "filingUrl", "indexUrl", "accessionNumber", "fileType", "cik", "score"]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "entityName": {"label": "Entity", "format": "text"},
+          "ticker": {"label": "Ticker", "format": "text"},
+          "form": {"label": "Form", "format": "text"},
+          "filingDate": {"label": "Filed", "format": "text"},
+          "snippet": {"label": "Snippet", "format": "text"},
+          "filingUrl": {"label": "Document", "format": "link"},
+          "indexUrl": {"label": "Filing Index", "format": "link"},
+          "accessionNumber": {"label": "Accession No.", "format": "text"},
+          "fileType": {"label": "Document Type", "format": "text"},
+          "cik": {"label": "CIK", "format": "text"},
+          "score": {"label": "Score", "format": "number"}
+        }
+      }
+    }
+  }
+}

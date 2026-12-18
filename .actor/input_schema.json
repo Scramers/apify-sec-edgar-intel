@@ -1,0 +1,89 @@
+{
+  "title": "SEC EDGAR Filings, XBRL Financials & Full-Text Search",
+  "description": "Choose a mode, enter tickers or CIKs (and a keyword for full-text search), and get clean structured SEC EDGAR data. Data comes straight from the official SEC EDGAR JSON APIs.",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "mode": {
+      "title": "Mode",
+      "description": "What to extract:\n\n- **company_filings** - list of filings for each company (10-K, 10-Q, 8-K, Form 4, 13F, ...).\n- **financials** - normalized quarterly & annual XBRL KPIs (revenue, net income, operating income, gross profit, cash, assets, liabilities, long-term debt, diluted EPS, shares outstanding).\n- **full_text_search** - keyword search across the full text of all EDGAR filings since 2001.",
+      "type": "string",
+      "enum": ["company_filings", "financials", "full_text_search"],
+      "enumTitles": ["Company filings", "XBRL financials (KPIs)", "Full-text search"],
+      "default": "company_filings",
+      "prefill": "company_filings",
+      "editor": "select"
+    },
+    "tickers": {
+      "title": "Tickers or CIKs",
+      "description": "Stock tickers (e.g. AAPL, NVDA, BRK.B) or SEC CIK numbers (e.g. 320193 or 0000320193). Required for company_filings and financials (defaults to AAPL). Optional in full_text_search to restrict results to these companies.",
+      "type": "array",
+      "editor": "stringList",
+      "default": ["AAPL"],
+      "prefill": ["AAPL", "NVDA"]
+    },
+    "formTypes": {
+      "title": "Form types",
+      "description": "Optional filter by SEC form type, e.g. 10-K, 10-Q, 8-K, 4, DEF 14A, 13F-HR, S-1, 20-F. Leave empty for all forms. In financials mode this filters the forms the XBRL facts were reported in.",
+      "type": "array",
+      "editor": "stringList",
+      "prefill": ["10-K", "10-Q", "8-K"]
+    },
+    "searchQuery": {
+      "title": "Search query (full-text search)",
+      "description": "Keyword or phrase for full_text_search mode. Use quotes for exact phrases, e.g. \"artificial intelligence\". Supports SEC syntax: OR, NOT, wildcards (*).",
+      "type": "string",
+      "editor": "textfield",
+      "prefill": "\"artificial intelligence\""
+    },
+    "dateFrom": {
+      "title": "Date from (YYYY-MM-DD)",
+      "description": "Optional start date. Filters by filing date (filings / full-text search) or by fiscal period end date (financials).",
+      "type": "string",
+      "editor": "textfield",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+    },
+    "dateTo": {
+      "title": "Date to (YYYY-MM-DD)",
+      "description": "Optional end date (inclusive). Filters by filing date (filings / full-text search) or by fiscal period end date (financials).",
+      "type": "string",
+      "editor": "textfield",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+    },
+    "maxResults": {
+      "title": "Max results",
+      "description": "Maximum number of dataset items to return in total (across all tickers).",
+      "type": "integer",
+      "editor": "number",
+      "default": 25,
+      "prefill": 25,
+      "minimum": 1,
+      "maximum": 500
+    },
+    "periodType": {
+      "title": "Financial period type (financials mode)",
+      "description": "Return annual periods, quarterly periods, or both.",
+      "type": "string",
+      "enum": ["all", "annual", "quarterly"],
+      "enumTitles": ["Annual + quarterly", "Annual only", "Quarterly only"],
+      "default": "all",
+      "editor": "select",
+      "sectionCaption": "Advanced options",
+      "sectionDescription": "Optional tuning."
+    },
+    "includeSnippets": {
+      "title": "Include text snippets (full-text search)",
+      "description": "Fetch each matched document and extract a text snippet around the keyword (one extra SEC request per result, still rate-limited to <= 5 req/s). Disable for faster runs.",
+      "type": "boolean",
+      "default": true
+    },
+    "userAgent": {
+      "title": "SEC User-Agent (optional)",
+      "description": "SEC requires a descriptive User-Agent identifying the requester, e.g. \"MyCompany admin@example.com\". Leave empty to use the Actor default.",
+      "type": "string",
+      "editor": "textfield",
+      "prefill": "SecEdgarIntel/1.0 (contact@tokenguard.dev)"
+    }
+  },
+  "required": ["mode"]
+}

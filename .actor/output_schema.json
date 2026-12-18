@@ -1,0 +1,12 @@
+{
+  "actorOutputSchemaVersion": 1,
+  "title": "SEC EDGAR Intel output",
+  "properties": {
+    "results": {
+      "type": "string",
+      "title": "Results",
+      "description": "Extracted SEC EDGAR items",
+      "template": "{{links.apiDefaultDatasetUrl}}/items"
+    }
+  }
+}
