@@ -1,0 +1,1 @@
+# apify-sec-edgar-intel
